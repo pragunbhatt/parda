@@ -1,0 +1,6 @@
+<resources>
+    <style name="Parda" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#080E1B</item>
+        <item name="android:colorBackground">#080E1B</item>
+    </style>
+</resources>
