@@ -1,0 +1,48 @@
+name: Something doesn't work
+description: A film won't play, a TV can't connect, a button does the wrong thing
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting this. Many problems have a quick fix in [When something doesn't work](https://github.com/pragunbhatt/parda/blob/main/docs/troubleshooting.md).
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version of Parda
+      placeholder: "0.3.0"
+    validations:
+      required: true
+  - type: input
+    id: mac
+    attributes:
+      label: Mac and macOS
+      placeholder: "MacBook Air M2, macOS 15.6"
+    validations:
+      required: true
+  - type: input
+    id: tv
+    attributes:
+      label: TV and Android version
+      placeholder: "Sony Bravia, Android 12"
+    validations:
+      required: true
+  - type: textarea
+    id: film
+    attributes:
+      label: About the file, if it's about playing one
+      description: On the TV, choose More, then Playback details, and copy what it says.
+      placeholder: "MKV, 3840 × 2160, HDR10, hevc, DTS 5.1"
+  - type: textarea
+    id: log
+    attributes:
+      label: Log
+      description: "From ~/Library/Application Support/Parda/server.log on the Mac. It can contain the names of your films, so look through it first."
+      render: text

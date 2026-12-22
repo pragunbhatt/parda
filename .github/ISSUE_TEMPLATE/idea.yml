@@ -1,0 +1,15 @@
+name: An idea
+description: Something Parda could do, or do better
+labels: [enhancement]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What would you like to do?
+      description: Describe the evening on the sofa, not the button. That makes it easier to find the best way.
+    validations:
+      required: true
+  - type: textarea
+    id: now
+    attributes:
+      label: How do you do it now?
