@@ -1,0 +1,50 @@
+name: Build
+
+# Not for changes to the guides alone.
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['**.md', 'docs/**']
+  pull_request:
+    paths-ignore: ['**.md', 'docs/**']
+
+permissions:
+  contents: read
+
+# A newer push makes the older check pointless.
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  mac:
+    name: Mac app and tests
+    runs-on: macos-26
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      # Node and ffmpeg for inside the app. Building ffmpeg takes a while, so keep it until helpers.sh changes.
+      - uses: actions/cache@v6
+        with:
+          path: vendor
+          key: vendor-${{ hashFiles('mac/helpers.sh') }}
+      - name: Build the app
+        run: mac/build.sh
+      - name: Install ffmpeg for the test clips
+        run: brew install --quiet ffmpeg
+      - name: Test
+        run: test/all.sh
+
+  tv:
+    name: TV app
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 17
+          cache: gradle
+      - name: Build the app
+        run: tv/build.sh
