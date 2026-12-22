@@ -1,0 +1,12 @@
+.DS_Store
+/build/
+/vendor/
+/tv/.gradle/
+/tv/.kotlin/
+/tv/build/
+/tv/app/build/
+/tv/local.properties
+# Signing keys never belong here
+*.jks
+*.keystore
+signing.properties
