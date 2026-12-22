@@ -1,0 +1,11 @@
+OPENING PARDA THE FIRST TIME
+
+1. Drag Parda onto the Applications folder.
+2. Open Parda from Applications. macOS says it can't check the app, because Parda is
+   a free project and isn't registered with Apple. Click Done.
+3. Open System Settings > Privacy & Security, scroll down, and click "Open Anyway"
+   next to Parda. You only do this once.
+4. If macOS asks whether Parda may find devices on your local network, click Allow.
+   Without that, your TV can't find this Mac.
+
+Parda needs a Mac with Apple silicon (M1 or newer) and macOS 14 or later.
