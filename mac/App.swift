@@ -40,11 +40,22 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
 struct PardaApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) var delegate
+    @AppStorage("looks") private var looks = true
 
     var body: some Scene {
         Window("Parda", id: "main") {
             ContentView(library: AppDelegate.library, awake: AppDelegate.awake)
-        }.defaultSize(width: 900, height: 640)
+        }
+        .defaultSize(width: 900, height: 640)
+        .commands {
+            CommandGroup(after: .appInfo) { Toggle("Tell Me About New Versions", isOn: $looks) }
+            CommandGroup(replacing: .help) {
+                Link("Using Parda", destination: Page.guide("guide"))
+                Link("When Something Doesn’t Work", destination: Page.guide("troubleshooting"))
+                Divider()
+                Link("Star Parda on GitHub", destination: Page.home)
+            }
+        }
     }
 }
 
@@ -61,6 +72,11 @@ struct ContentView: View {
     @State private var leaving = [String]()  // several movies about to be removed
     @State private var dropping = false
     @State private var switching = false
+    @AppStorage("looks") private var looks = true
+    @AppStorage("newest") private var newest = ""  // the newest version there is
+    @AppStorage("aside") private var aside = ""  // the version you said "Not Now" to
+    @AppStorage("starred") private var starred = false
+    @Environment(\.openURL) private var openURL
 
     var all: [Movie] { library.status?.movies ?? [] }
     var groups: [MovieGroup] { library.status?.groups ?? [] }
@@ -102,6 +118,12 @@ struct ContentView: View {
                         Button("Don’t Allow") { Task { await library.answer(a, allow: false) } }
                         Button("Allow") { Task { await library.answer(a, allow: true) } }
                             .buttonStyle(.borderedProminent)
+                    }
+                }
+                if looks, newest != aside, Updates.isNewer(newest) {
+                    notice("Parda \(newest) is out, for the Mac and the TV.", "arrow.down.circle", .blue) {
+                        Button("Not Now") { aside = newest }
+                        Button("See What’s New") { openURL(Page.newest) }
                     }
                 }
                 if library.status == nil {
@@ -158,6 +180,7 @@ struct ContentView: View {
             Text("The files stay where they are on this Mac.")
         }
         .onChange(of: groups.map(\.id)) { _, ids in if case .group(let id) = place, !ids.contains(id) { go(.all) } }
+        .task { await Updates.keepLooking() }
     }
 
     // MARK: Groups
@@ -327,14 +350,16 @@ struct ContentView: View {
         }
     }
 
-    func notice<B: View>(_ text: String, _ icon: String, @ViewBuilder button: () -> B) -> some View {
+    func notice<B: View>(
+        _ text: String, _ icon: String, _ tint: Color = .orange, @ViewBuilder button: () -> B
+    ) -> some View {
         HStack(alignment: .firstTextBaseline) {
             Image(systemName: icon)
             Text(text).textSelection(.enabled)
             Spacer()
             button()
         }
-        .padding(.horizontal, 16).padding(.vertical, 10).background(Color.orange.opacity(0.14))
+        .padding(.horizontal, 16).padding(.vertical, 10).background(tint.opacity(0.14))
     }
 
     var empty: some View {
@@ -421,6 +446,17 @@ struct ContentView: View {
             }
             Spacer()
             if library.adding > 0 { Text("Reading movie…") }
+            // It makes way once you've used it. The Help menu keeps it.
+            if !starred, !all.isEmpty {
+                Button {
+                    openURL(Page.home)
+                    starred = true
+                } label: {
+                    Label("Star on GitHub", systemImage: "star")
+                }
+                .buttonStyle(.borderless).padding(.trailing, 10)
+                .help("If you like Parda, a star helps other people find it")
+            }
             if let d = library.status?.devices, !d.isEmpty {
                 Menu(d.count == 1 ? d[0].name : "\(d.count) TVs") {
                     ForEach(d) { x in Button("Remove \(x.name)") { Task { await library.forget(x) } } }

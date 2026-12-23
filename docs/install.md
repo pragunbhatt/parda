@@ -72,8 +72,12 @@ shasum -a 256 -c SHA256SUMS.txt --ignore-missing
 
 ## Update
 
+When a new version is out, the Mac app shows a line at the top of its window. **See What's New** opens the page with both downloads.
+
 - **Mac:** open the new disk image and drag Parda over the old one. Your films, groups and TVs stay.
 - **TV:** install the new file over the old app. Your places in films stay. Don't uninstall first, because that erases them.
+
+To find out, the Mac app asks GitHub once a day for the number of the newest version. It sends nothing about you, your films or your TVs. If you'd rather it didn't ask, open the **Parda** menu and untick **Tell Me About New Versions**.
 
 ## Remove
 

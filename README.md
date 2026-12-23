@@ -23,6 +23,8 @@ Parda is two small apps. One runs on your Mac and shares the films you choose. T
 
 *Parda* (पर्दा) is Hindi for curtain, and for the screen in a cinema.
 
+If Parda is useful to you, please give it a star. It helps other people find it.
+
 ## What it does
 
 **On the TV**
@@ -77,7 +79,8 @@ Parda is two small apps. One runs on your Mac and shares the films you choose. T
 ## Good to know
 
 - Parda works at home only. It isn't made for watching from somewhere else, and [shouldn't be opened to the internet](SECURITY.md).
-- Pictures come from the films themselves. Parda doesn't look anything up online, so there are no posters or descriptions.
+- Pictures come from the films themselves. Parda doesn't look films up online, so there are no posters or descriptions.
+- Once a day the Mac app asks GitHub if there is a newer Parda. It sends nothing about you or your films, and you can [switch it off](docs/install.md#update).
 - An episode of a series shows up like any other film. There are no seasons yet.
 - The Mac app needs Apple silicon. There is no version for Windows or Linux.
 

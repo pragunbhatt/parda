@@ -42,6 +42,7 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import kotlin.math.abs
 import kotlin.math.exp
+import kotlin.math.floor
 import kotlin.math.max
 import kotlin.math.min
 
@@ -509,6 +510,27 @@ fun Curtain(open: () -> Float, modifier: Modifier = Modifier) = Canvas(modifier.
     if (glow > .01f) {
         for (x in listOf(half - line, size.width - half)) {
             drawRect(Moon, Offset(x, (size.height - h) / 2), Size(line, h), alpha = glow)
+        }
+    }
+}
+
+// The code below says https://github.com/pragunbhatt/parda. Each number is one row, and each of its 29 bits is a dot.
+private val PAGE = intArrayOf(
+    0x1FC6A77F, 0x1048F941, 0x1757A05D, 0x175A685D, 0x175B135D, 0x10572041, 0x1FD5557F, 0x001A7200, 0x17CA297C,
+    0x1603DF71, 0x04D5E810, 0x172D840A, 0x1CC5790C, 0x1A2317F1, 0x1A5A3D9C, 0x1E0F67F2, 0x18F22AAC, 0x1AA0DEF5,
+    0x16D3E574, 0x1089A5C2, 0x15D77BF7, 0x0013151F, 0x1FCB375C, 0x105F5312, 0x175B09F4, 0x1758C30F, 0x1755A3FE,
+    0x104CF5AA, 0x1FD8FA74,
+)
+
+/** Parda's page on GitHub, as a code to scan with a phone. */
+@Composable
+fun PageCode(modifier: Modifier = Modifier) = Canvas(modifier.size(148.dp)) {
+    drawRoundRect(Moon, cornerRadius = CornerRadius(9.dp.toPx()))
+    val dot = floor(size.width / 37) // whole pixels stay sharp, and a camera needs 4 empty dots on every side
+    val edge = (size.width - 29 * dot) / 2
+    PAGE.forEachIndexed { y, row ->
+        for (x in 0 until 29) {
+            if (row shr (28 - x) and 1 == 1) drawRect(Night, Offset(edge + x * dot, edge + y * dot), Size(dot, dot))
         }
     }
 }

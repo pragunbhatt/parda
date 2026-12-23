@@ -52,7 +52,9 @@ macOS lets any app ask the Mac not to sleep while the lid is open. With the lid 
 | Mac: `.../Parda/pieces` | Pieces of the film being converted right now |
 | TV: the app's private storage | The Macs it may use, your place in each film, and your choices |
 
-Nothing is sent anywhere outside your home network. There are no accounts and no statistics.
+Your films, their names and what you watch never leave your home network. There are no accounts and no statistics.
+
+The only thing Parda asks the internet for is the number of its newest version: once a day, from the Mac, to GitHub. The request says "Parda" and nothing about you, this Mac, your films or your TVs. Like any website, GitHub can see your internet address. **Tell Me About New Versions** in the Parda menu switches it off.
 
 ## The server's addresses
 
@@ -72,6 +74,6 @@ Nothing is sent anywhere outside your home network. There are no accounts and no
 | Folder | What is in it |
 |---|---|
 | [`server/`](../server) | `server.mjs` answers requests, `hls.mjs` makes lower qualities, `extras.mjs` makes pictures and subtitles. It uses no npm packages |
-| [`mac/`](../mac) | The Mac app. `App.swift` and `Groups.swift` are the window, `Library.swift` runs the server and talks to it, `KeepAwake.swift` handles sleep |
+| [`mac/`](../mac) | The Mac app. `App.swift` and `Groups.swift` are the window, `Library.swift` runs the server and talks to it, `KeepAwake.swift` handles sleep, `Updates.swift` looks for a newer version |
 | [`tv/`](../tv) | The TV app. `MainActivity.kt` has the screens, `Player.kt` the player, `Look.kt` the type, buttons and motion, `Laptops.kt` finds Macs, `Store.kt` remembers things |
 | [`test/`](../test) | Tests for the server and for staying awake |

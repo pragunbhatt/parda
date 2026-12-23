@@ -735,6 +735,7 @@ fun LaptopsScreen(laptops: Laptops, first: Boolean, active: Boolean) {
             runCatching { focus.requestFocus() }
         }
     }
+    if (!first && asking == null) About()
     Column(
         Modifier.fillMaxSize().padding(horizontal = EdgeX, vertical = 40.dp), verticalArrangement = Arrangement.Center
     ) {
@@ -817,6 +818,26 @@ fun LaptopsScreen(laptops: Laptops, first: Boolean, active: Boolean) {
                 }
             }
             note?.let { T(it, 16f, modifier = Modifier.padding(top = 20.dp).width(620.dp)) }
+        }
+    }
+}
+
+/** Beside the laptops: which Parda this is, and where it comes from. */
+@Composable
+private fun About() {
+    val context = LocalContext.current
+    val version = remember { context.packageManager.getPackageInfo(context.packageName, 0).versionName }
+    Box(Modifier.fillMaxSize().padding(end = EdgeX), Alignment.CenterEnd) {
+        Column(Modifier.width(236.dp)) {
+            PageCode(Modifier.semantics { contentDescription = "Code for github.com/pragunbhatt/parda" })
+            T("Like Parda?", 18f, weight = FontWeight.Medium, modifier = Modifier.padding(top = 16.dp))
+            T(
+                "Scan this with your phone and give it a star on GitHub. It helps other people find it.",
+                15.5f,
+                Haze,
+                modifier = Modifier.padding(top = 3.dp),
+            )
+            T("Version $version", 13.5f, Haze, modifier = Modifier.padding(top = 14.dp), lines = 1)
         }
     }
 }

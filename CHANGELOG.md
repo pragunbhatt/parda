@@ -2,6 +2,14 @@
 
 What changed in each version of Parda, newest first.
 
+## 0.3.1 (24 December 2026)
+
+**New**
+
+- The Mac app tells you when a new version is out. Once a day it asks GitHub for the number of the newest one, and sends nothing about you or your films. You can switch this off in the Parda menu.
+- The Help menu on the Mac opens the guides.
+- If you like Parda, there is a quick way to give it a star: a link at the bottom of the Mac window, and a code to scan with your phone on the TV's **Laptops** page. That page also shows which version the TV has.
+
 ## 0.3.0 (22 December 2026)
 
 The first public release.
