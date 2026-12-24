@@ -19,7 +19,8 @@ concurrency:
 jobs:
   mac:
     name: Mac app and tests
-    runs-on: macos-26
+    # GitHub often has no macos-26 machine free, and then the job fails without running.
+    runs-on: macos-15
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v7
