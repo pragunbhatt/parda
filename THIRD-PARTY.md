@@ -29,7 +29,7 @@ The full licence texts are in [`licences`](licences), and inside the app in `ass
 
 ## Films in the pictures
 
-The pictures in this repository show stills from open films, cropped and partly tinted by Parda.
+The pictures and the clip in this repository show parts of open films, cropped and partly tinted by Parda.
 
 | Film | Credit | Licence |
 |---|---|---|
@@ -38,4 +38,4 @@ The pictures in this repository show stills from open films, cropped and partly 
 | Tears of Steel | © Blender Foundation, [mango.blender.org](https://mango.blender.org) | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
 | Caminandes: Gran Dillama | © Blender Foundation, [Caminandes 2](https://studio.blender.org/projects/caminandes-2/) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
 
-Because of the last one, `docs/hero.jpg` and `docs/mac.png` may be reused under CC BY-SA 3.0 as well.
+Because of the last one, every picture in `docs/pictures` that shows Caminandes, the clip included, may be reused under CC BY-SA 3.0 as well.

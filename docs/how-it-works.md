@@ -1,5 +1,7 @@
 # How Parda works
 
+<picture><source media="(max-width: 600px)" srcset="pictures/how-it-works-phone.webp"><img src="pictures/how-it-works.webp" alt="Your Mac shares the films you choose. They travel over your home Wi-Fi and stay at home. Your TV plays the original file, up to 4K." width="100%"></picture>
+
 Parda is two apps and a small movie server. The server is a plain Node program that lives inside the Mac app.
 
 ```mermaid

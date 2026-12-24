@@ -60,7 +60,11 @@ If the TV says the app is unknown or unsafe, that is Google's warning for any ap
 2. On the TV, choose your Mac. A four-digit number appears.
 3. The Mac shows the same number. Compare them and click **Allow**.
 
+<img src="pictures/say-yes.webp" alt="The TV shows the number 2224. The Mac asks whether the Living Room TV may play films, and shows the same number." width="600">
+
 You do this once for each TV. After that the TV finds the Mac by itself.
+
+Now [drop a film onto the Mac window](guide.md#adding-films), and press Play.
 
 ## Check the files you downloaded
 
