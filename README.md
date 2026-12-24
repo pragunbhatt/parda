@@ -34,7 +34,7 @@ If Parda is useful to you, please give it a star. It helps other people find it.
 
 ## On the TV
 
-<img align="right" width="410" src="docs/pictures/tv-home.webp" alt="The TV's home screen, with a row called Family night and another called Science fiction.">
+<img align="right" width="340" src="docs/pictures/tv-home.webp" alt="The TV's home screen, with a row called Family night and another called Science fiction.">
 
 ### Shelves you made yourself
 
@@ -44,7 +44,7 @@ The pictures come from the films themselves. Nothing is looked up online.
 
 <br clear="both">
 
-<img align="right" width="410" src="docs/pictures/tv-film.webp" alt="A film's page on the TV: its length, when it would end, and buttons for Play, Mark as watched and Check Wi-Fi.">
+<img align="right" width="340" src="docs/pictures/tv-film.webp" alt="A film's page on the TV: its length, when it would end, and buttons for Play, Mark as watched and Check Wi-Fi.">
 
 ### Know before you start
 
@@ -54,7 +54,7 @@ Each film has a page with its length, the time it would end, its languages, and 
 
 <br clear="both">
 
-<img align="right" width="410" src="docs/pictures/tv-player.webp" alt="Moving through a film on the TV. A small picture above the bar shows the scene at that point.">
+<img align="right" width="340" src="docs/pictures/tv-player.webp" alt="Moving through a film on the TV. A small picture above the bar shows the scene at that point.">
 
 ### See where you're going
 
@@ -64,7 +64,7 @@ If your remote has buttons for play, subtitles or sound, they work too.
 
 <br clear="both">
 
-<img align="right" width="410" src="docs/pictures/tv-quality.webp" alt="The Quality menu during a film: Original, 720p and 480p, each with the speed it needs.">
+<img align="right" width="340" src="docs/pictures/tv-quality.webp" alt="The Quality menu during a film: Original, 720p and 480p, each with the speed it needs.">
 
 ### 4K stays 4K
 
@@ -74,7 +74,7 @@ When a big file is too much for the Wi-Fi, choose 1080p, 720p or 480p. The Mac t
 
 <br clear="both">
 
-<img align="right" width="410" src="docs/pictures/tv-audio.webp" alt="The Audio menu during a film, with two sound tracks to choose from.">
+<img align="right" width="340" src="docs/pictures/tv-audio.webp" alt="The Audio menu during a film, with two sound tracks to choose from.">
 
 ### Every language the film has
 
@@ -84,7 +84,7 @@ Sound that many TVs can't play, such as DTS, works too.
 
 <br clear="both">
 
-<img align="right" width="410" src="docs/pictures/tv-more.webp" alt="The More menu during a film: speed, picture size, sleep timer and playback details.">
+<img align="right" width="340" src="docs/pictures/tv-more.webp" alt="The More menu during a film: speed, picture size, sleep timer and playback details.">
 
 ### And the small things
 
@@ -96,7 +96,7 @@ Parda remembers your place in every film, and the languages you like.
 
 ## On the Mac
 
-<img align="right" width="410" src="docs/pictures/drop.webp" alt="A film file is being dragged onto the Mac window, into the group Family night.">
+<img align="right" width="340" src="docs/pictures/drop.webp" alt="A film file is being dragged onto the Mac window, into the group Family night.">
 
 ### Drop in a film, or a whole folder
 
@@ -106,7 +106,7 @@ Your files stay where they are and are never copied or changed.
 
 <br clear="both">
 
-<img align="right" width="410" src="docs/pictures/say-yes.webp" alt="The TV shows the number 2224. The Mac asks whether the Living Room TV may play films, and shows the same number.">
+<img align="right" width="340" src="docs/pictures/say-yes.webp" alt="The TV shows the number 2224. The Mac asks whether the Living Room TV may play films, and shows the same number.">
 
 ### You decide who watches
 
@@ -116,7 +116,7 @@ You can remove a TV again at any time.
 
 <br clear="both">
 
-<img align="right" width="410" src="docs/pictures/mac.webp" alt="The Mac app: a list of films, two groups on the left, and the Keep Mac awake switch at the top.">
+<img align="right" width="340" src="docs/pictures/mac.webp" alt="The Mac app: a list of films, two groups on the left, and the Keep Mac awake switch at the top.">
 
 ### Close the lid and keep watching
 
