@@ -50,6 +50,8 @@ This starts private copies of the server with clips made on the spot, and plays,
 
 Run `mac/build.sh` first: the tests use the Node and ffmpeg that are inside the app.
 
+GitHub builds both apps and runs these tests whenever the code changes. It is sometimes short of Macs. If **Mac app and tests** is cancelled before its first step, nothing was tested yet, and it needs another run.
+
 ## Making a release
 
 Android only installs an update if it is signed with the same key as the app it replaces. The key isn't in this repository and must never be. `tv/local.properties` says where it is:
