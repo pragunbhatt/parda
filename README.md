@@ -17,6 +17,7 @@
 
 <p align="center">
   <a href="https://github.com/pragunbhatt/parda/releases/latest"><img src="https://img.shields.io/github/v/release/pragunbhatt/parda?label=release&color=2b4483" alt="Latest release"></a>
+  <a href="https://github.com/pragunbhatt/parda/actions/workflows/build.yml"><img src="https://github.com/pragunbhatt/parda/actions/workflows/build.yml/badge.svg?branch=main" alt="Build"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/licence-GPL--3.0-2b4483" alt="Licence: GPL 3.0"></a>
 </p>
 
